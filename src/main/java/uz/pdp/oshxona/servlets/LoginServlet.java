@@ -28,7 +28,7 @@ public class LoginServlet extends HttpServlet {
         AuthUser authUser = authUserService.login(username, password);
         HttpSession session = req.getSession();
         session.setAttribute("userId", authUser.getId());
-        resp.sendRedirect("/todo");
+        resp.sendRedirect("/user");
     }
 
 }

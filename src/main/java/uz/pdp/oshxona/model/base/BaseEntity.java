@@ -1,5 +1,6 @@
 package uz.pdp.oshxona.model.base;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.MappedSuperclass;
@@ -12,9 +13,17 @@ import java.time.LocalDateTime;
 @Setter
 @MappedSuperclass
 public class BaseEntity extends IdEntity {
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    @Column(name = "created_by")
     private String createdBy;
+
+    @Column(name = "updated_by")
     private String updatedBy;
-    private Boolean deleted;
+
+    private Boolean deleted =  false;
 }

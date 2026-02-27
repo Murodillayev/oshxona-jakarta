@@ -14,7 +14,7 @@ public class Client extends BaseEntity {
 
     private String phone;
 
-    @Column(unique = true)
+    @Column(name = "chat_id", unique = true)
     private String chatId;
 }
 

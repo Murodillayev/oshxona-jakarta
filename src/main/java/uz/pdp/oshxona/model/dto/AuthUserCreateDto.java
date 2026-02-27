@@ -14,10 +14,9 @@ import lombok.Setter;
 public class AuthUserCreateDto {
     private String fullName;
 
-
     @NotNull
     @NotBlank
-    @Size(min = 3, max = 10)
+    @Size(min = 3, max = 10, message = "3 va 10 oraligida bolsin")
     private String username;
 
     private String password;

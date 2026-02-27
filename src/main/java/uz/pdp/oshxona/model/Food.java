@@ -22,5 +22,6 @@ public class Food extends BaseEntity {
     @Column(columnDefinition = "boolean default true")
     private Boolean active = true;
 
+    @Column(name = "total_amount")
     private Integer totalAmount = 0;
 }

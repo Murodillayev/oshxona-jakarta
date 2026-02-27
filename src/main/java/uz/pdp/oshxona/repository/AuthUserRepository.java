@@ -13,4 +13,6 @@ public interface AuthUserRepository {
 
     List<AuthUser> findAll();
 
+    Optional<AuthUser> findByUsername(String username);
+
 }

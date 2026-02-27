@@ -10,6 +10,7 @@ import java.util.Set;
 @Builder
 @Getter
 public class AuthUserDto {
+    private String id;
     private String fullName;
     private String username;
     private String password;
