@@ -17,8 +17,6 @@ public class Food extends BaseEntity {
 
     private String image;
 
-//    private Boolean inCart;
-
     @Column(columnDefinition = "boolean default true")
     private Boolean active = true;
 

@@ -38,10 +38,14 @@ public class AuthUserValidator {
     }
 
     public List<String> onCreate(AuthUserCreateDto dto) {
+
         Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
+
         Set<ConstraintViolation<AuthUserCreateDto>> errors = validator.validate(dto);
+
         if (!errors.isEmpty()) {
             List<String> errorMessages = new ArrayList<>();
+
             for (ConstraintViolation<AuthUserCreateDto> error : errors) {
                 errorMessages.add(error.getMessage());
             }
@@ -65,4 +69,6 @@ public class AuthUserValidator {
 
         return Collections.emptyList();
     }
+
+
 }

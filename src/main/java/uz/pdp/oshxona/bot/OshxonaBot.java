@@ -11,11 +11,12 @@ public class OshxonaBot extends TelegramLongPollingBot {
     private final CallBackHandler callBackHandler = new CallBackHandler();
 
     public OshxonaBot() {
-        super("7757092297:AAHgOMzE6VsISqpSb_t0YYEhnIkAUFYqbio");
+        super("");
     }
 
     @Override
     public void onUpdateReceived(Update update) {
+
         if (update.hasMessage()) {
             messageHandler.handle(update.getMessage());
         } else if (update.hasCallbackQuery()) {
@@ -26,7 +27,7 @@ public class OshxonaBot extends TelegramLongPollingBot {
 
     @Override
     public String getBotUsername() {
-        return "pdp_matket_bot";
+        return "";
     }
 
 

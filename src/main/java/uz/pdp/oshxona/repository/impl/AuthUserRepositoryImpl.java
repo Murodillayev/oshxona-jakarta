@@ -79,4 +79,8 @@ public class AuthUserRepositoryImpl implements AuthUserRepository {
         }
     }
 
+    @Override
+    public Optional<AuthUser> findByChatId(String chatId) {
+        return Optional.empty();
+    }
 }

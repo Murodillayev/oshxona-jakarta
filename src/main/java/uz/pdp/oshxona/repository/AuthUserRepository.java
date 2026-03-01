@@ -15,4 +15,5 @@ public interface AuthUserRepository {
 
     Optional<AuthUser> findByUsername(String username);
 
+    Optional<AuthUser> findByChatId(String chatId);
 }

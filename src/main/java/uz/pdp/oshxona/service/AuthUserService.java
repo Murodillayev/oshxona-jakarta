@@ -2,8 +2,7 @@ package uz.pdp.oshxona.service;
 
 
 import jakarta.servlet.http.HttpServletRequest;
-import org.eclipse.tags.shaded.org.apache.bcel.generic.IF_ACMPEQ;
-import uz.pdp.oshxona.ma.AuthUserMapper;
+import uz.pdp.oshxona.mapper.AuthUserMapper;
 import uz.pdp.oshxona.model.AuthUser;
 import uz.pdp.oshxona.model.dto.AuthUserCreateDto;
 import uz.pdp.oshxona.model.dto.AuthUserDto;
@@ -44,10 +43,10 @@ public class AuthUserService {
     }
 
     public AuthUserDto create(AuthUserCreateDto dto, HttpServletRequest req) {
-
         String sessionId = req.getSession().getAttribute("userId").toString();
 
         List<String> errorMessages = validator.onCreate(dto);
+
         if (!errorMessages.isEmpty()) {
             return AuthUserDto.builder()
                     .errors(errorMessages)
@@ -55,10 +54,14 @@ public class AuthUserService {
         }
 
         AuthUser authUser = mapper.fromDto(dto);
+
         authUser.setCreatedBy(sessionId);
-        return mapper.toDto(repository.save(authUser));
+        AuthUser save = repository.save(authUser);
+        return mapper.toDto(save);
 
     }
+
+    // post createdto, put updatedto, get dto
 
     public AuthUserDto update(AuthUserUpdateDto dto, String id) {
         List<String> errorMessages = validator.onUpdate(dto);
@@ -68,8 +71,10 @@ public class AuthUserService {
                     .build();
         }
         AuthUser authUser = validator.existsAndGet(id);
+
         mapper.fromDto(dto, authUser);
-        return mapper.toDto(repository.save(authUser));
+        AuthUser save = repository.save(authUser);
+        return mapper.toDto(save);
     }
 
     public AuthUserDto get(String id) {

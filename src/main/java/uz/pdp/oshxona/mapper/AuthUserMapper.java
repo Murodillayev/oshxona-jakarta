@@ -1,4 +1,4 @@
-package uz.pdp.oshxona.ma;
+package uz.pdp.oshxona.mapper;
 
 import uz.pdp.oshxona.model.AuthUser;
 import uz.pdp.oshxona.model.dto.AuthUserCreateDto;

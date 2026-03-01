@@ -14,7 +14,6 @@ import java.util.List;
 @WebFilter("/*")
 public class AuthFilter extends HttpFilter {
 
-
     private final List<String> PUBLIC_PATHS = List.of(
             "/login",
             "/login.jsp"
@@ -24,10 +23,8 @@ public class AuthFilter extends HttpFilter {
     protected void doFilter(HttpServletRequest req, HttpServletResponse res, FilterChain chain) throws IOException, ServletException {
 
         String path = req.getRequestURI();
-
-        boolean sessionUserAuthenticated = req.getSession().getAttribute("userId") != null;
-
         boolean currentPathIsPrivate = !isPublic(path);
+        boolean sessionUserAuthenticated = req.getSession().getAttribute("userId") != null;
 
         if (currentPathIsPrivate && !sessionUserAuthenticated) {
             res.sendRedirect("/login");
