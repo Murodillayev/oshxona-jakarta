@@ -11,13 +11,11 @@ import uz.pdp.oshxona.service.ClientService;
 import uz.pdp.oshxona.service.FoodService;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 
 public class TelegramService {
     private final ClientService clientService = new ClientService();
     private final FoodService foodService = new FoodService();
-    OshxonaBot bot = new OshxonaBot();
 
     public void registerByChatId(String name, String chatId) {
         clientService.registerByChatId(name, chatId);
@@ -59,8 +57,7 @@ public class TelegramService {
 
         foodsButtons(sendMessage, foods);
 
-        bot.sendMessage(sendMessage);
-
+        OshxonaBot.getInstance().sendMessage(sendMessage);
 
     }
 

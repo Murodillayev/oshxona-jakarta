@@ -14,7 +14,7 @@ public class BotInitializer implements ServletContextListener {
     public void contextInitialized(ServletContextEvent sce) {
         try {
             TelegramBotsApi botsApi = new TelegramBotsApi(DefaultBotSession.class);
-            botsApi.registerBot(new OshxonaBot());
+            botsApi.registerBot(OshxonaBot.getInstance()); //
         } catch (TelegramApiException e) {
             throw new RuntimeException(e);
         }
