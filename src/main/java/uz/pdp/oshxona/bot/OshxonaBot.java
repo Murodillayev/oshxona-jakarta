@@ -12,9 +12,8 @@ public class OshxonaBot extends TelegramLongPollingBot {
     private final CallBackHandler callBackHandler = new CallBackHandler();
 
     public OshxonaBot() {
-        super("8476604088:AAF9uZpKlyzqIGWVctbi-U1cJaoQNTyVPsI");
+        super("7757092297:AAEX_f1aACceuXFbg0ORcnLlWE5zGnFJ_UA");
     }
-
 
     public static OshxonaBot getInstance() {
         if (instance == null) {
@@ -37,7 +36,7 @@ public class OshxonaBot extends TelegramLongPollingBot {
 
     @Override
     public String getBotUsername() {
-        return "onlayntaklifbot";
+        return "pdp_matket_bot";
     }
 
 

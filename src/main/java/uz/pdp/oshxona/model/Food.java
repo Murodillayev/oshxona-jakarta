@@ -2,9 +2,13 @@ package uz.pdp.oshxona.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import lombok.Getter;
+import lombok.Setter;
 import uz.pdp.oshxona.model.base.BaseEntity;
 
 @Entity
+@Getter
+@Setter
 public class Food extends BaseEntity {
     private String name;
 

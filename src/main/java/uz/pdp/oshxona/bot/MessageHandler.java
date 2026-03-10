@@ -13,10 +13,11 @@ public class MessageHandler {
         String text = message.getText();
         SendMessage sendMessage = new SendMessage(chatId, "");
 
-        telegramService.registerByChatId(message.getFrom().getFirstName(), chatId);
+
 
 
         if (text.equals("/start")) {
+            telegramService.registerByChatId(message.getFrom().getFirstName(), chatId);
             telegramService.sendWelcome(sendMessage);
 
         }else if (text.equals("Foods")) {
